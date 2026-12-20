@@ -1,0 +1,39 @@
+書式・コメント統一（2026-12-05）
+
+■ 参照した既存プロジェクト
+.
+WorkHubのutil.Input、userMasterのservlet.UserFormを参照。
+
+■ 統一内容
+・Java19ファイル（本体15・Android試験1・共通試験3）を整形。
+・タブ幅4、折り返し目安120文字、メソッド間に空行。
+・1行に詰まった宣言・条件分岐・ループ・イベント処理を展開。
+・importをJava標準／Androidに分けて整理。
+・フィールド、コンストラクター、ライフサイクル、画面・業務処理、共通部品の順に整理。
+・フィールドの初期化順は変更しない。
+・クラス・メソッド・主要フィールドに日本語コメントを追加。
+・保存復元とイベント更新には、処理単位の日本語説明を追加。
+・既存コメントを保持し、メソッド本体と初期化式の構文一致を確認。
+・GradleとXMLの改行・インデントも整理。
+
+■ 配置
+.
+他のプロジェクトを変更せず、新しい独立フォルダへ配置。
+Eclipseの「一般 > 既存プロジェクトをワークスペースへ」で取り込める。
+EclipseのJava起動クラスからGradleへ委譲してAPKを作成する。
+Tomcat用natureやServletライブラリは追加しない。Javaビルダーは起動クラスだけに適用する。
+
+■ 再整形
+scripts/java-format.prefsにWorkHubと同じ設定を同梱。
+.settings/org.eclipse.jdt.core.prefsにも書式・Java17設定を反映。
+.editorconfigでUTF-8・タブ幅・改行コードを案内。
+
+■ 影響範囲
+表示文、メソッド名、package名、保存キー、権限、依存ライブラリ、機能仕様は変更しない。
+versionCode / versionNameは1.2.0のまま。これは機能追加ではなくコード整理版。
+
+■ 検証結果
+Java19ファイル：実行文・初期化式の構文一致、既存コメント保持を確認。
+clean / assembleDebug / assembleRelease / testDebugUnitTest / lintDebug / assembleDebugAndroidTest：成功。
+既存回帰テスト：24＋17＋25＝66項目成功。Lint：エラー0、警告15件。
+今回の変更は書式・コメント・宣言順のみ。端末上の実行試験は今回再実施していない。

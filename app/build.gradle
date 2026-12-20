@@ -1,0 +1,62 @@
+// Androidアプリとしてビルドする。
+plugins {
+	id 'com.android.application'
+}
+android {
+	namespace 'mascotagent'
+	compileSdk 35
+	// 保存互換性と配布時のアプリ識別情報を維持する。
+	defaultConfig {
+		applicationId 'mascotagent.android'
+		minSdk 26
+		targetSdk 35
+		versionCode 3
+		versionName '1.2.0'
+		testInstrumentationRunner 'mascotagent.SmokeInstrumentation'
+	}
+	compileOptions {
+		sourceCompatibility JavaVersion.VERSION_17
+		targetCompatibility JavaVersion.VERSION_17
+	}
+	// 署名情報は環境変数から受け取り、ソースやZIPへ秘密鍵を含めない。
+	signingConfigs {
+		release {
+			if (System.getenv('MASCOT_KEYSTORE')) {
+				storeFile file(System.getenv('MASCOT_KEYSTORE'))
+				storePassword System.getenv('MASCOT_STORE_PASSWORD')
+				keyAlias System.getenv('MASCOT_KEY_ALIAS')
+				keyPassword System.getenv('MASCOT_KEY_PASSWORD')
+			}
+		}
+	}
+	buildTypes {
+		release {
+			if (System.getenv('MASCOT_KEYSTORE')) {
+				signingConfig signingConfigs.release
+			}
+		}
+	}
+}
+
+// 既存の依存不要テストをGradleからも確実に実行する。
+tasks.register('compileCoreTests', JavaCompile) {
+	source = files('src/main/java/mascotagent/Model.java', 'src/main/java/mascotagent/World.java',
+		'src/main/java/mascotagent/InputRules.java', 'src/main/java/mascotagent/BackupArchive.java',
+		'../tests/ModelTest.java', '../tests/WorldTest.java', '../tests/RegressionTest.java')
+	classpath = files()
+	destinationDirectory = layout.buildDirectory.dir('core-tests')
+	options.release = 17
+	options.encoding = 'UTF-8'
+}
+['ModelTest','WorldTest','RegressionTest'].each { name ->
+	tasks.register("run${name}", JavaExec) {
+		dependsOn 'compileCoreTests'
+		classpath = files(layout.buildDirectory.dir('core-tests'))
+		mainClass = "mascotagent.${name}"
+	}
+}
+tasks.configureEach {
+	if (name == 'testDebugUnitTest') {
+		dependsOn 'runModelTest', 'runWorldTest', 'runRegressionTest'
+	}
+}

@@ -1,0 +1,19 @@
+// ビルド用プラグインとアプリ依存を、既存の標準リポジトリから取得する。
+pluginManagement {
+	repositories {
+		google()
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+dependencyResolutionManagement {
+	repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+	repositories {
+		google()
+		mavenCentral()
+	}
+}
+
+rootProject.name = 'mascotAgentAndroid'
+include ':app'

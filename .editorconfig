@@ -1,0 +1,21 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{java,gradle,xml}]
+indent_style = tab
+indent_size = 4
+tab_width = 4
+
+[*.java]
+max_line_length = 120
+
+[*.bat]
+end_of_line = crlf
+
+[scripts/run-eclipse.ps1]
+charset = utf-8-bom

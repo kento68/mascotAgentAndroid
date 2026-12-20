@@ -1,0 +1,4 @@
+// アプリ側で使用するAndroid Gradle Pluginの版を一か所で管理する。
+plugins {
+	id 'com.android.application' version '8.9.2' apply false
+}

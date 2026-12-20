@@ -1,0 +1,52 @@
+Mascot Agent Android 1.2.0 検証結果（2026-12-04）
+
+■ ビルド環境
+Windows / JDK 21（Javaソース・ターゲット17）
+Gradle 8.11.1 / AGP 8.9.2 / SDK35 / Build Tools35.0.0
+日本語パスでAAPT2が失敗したため、英数字の専用一時フォルダで検証。
+配布ZIPのapp/srcとビルドに用いたapp/srcのSHA-256比較：不一致0件。
+
+■ 最終実行
+clean：成功
+assembleDebug：成功
+assembleRelease：成功（未署名）
+testDebugUnitTest：成功（下記の依存JavaExec試験を実行）
+lintDebug：成功、エラー0／警告15
+assembleDebugAndroidTest：成功
+connectedDebugAndroidTest：成功、1シナリオ／失敗0／スキップ0
+Debug APKのapksigner verify：成功、v2署名1件
+APK権限：SYSTEM_ALERT_WINDOW、FOREGROUND_SERVICE、
+FOREGROUND_SERVICE_SPECIAL_USE、POST_NOTIFICATIONS、VIBRATEのみ。INTERNETなし。
+
+■ Java回帰試験：66項目成功
+ModelTest：24項目
+WorldTest：17項目
+RegressionTest：25項目
+入力正規化、禁止文字、設定保存、解禁永続化、空セーブ／ID重複拒否、
+既存手持ち保護、ZIP復元、容量超過／パストラバーサル拒否、
+自律停止と手動追跡、引抜き距離、1時間模擬稼働、活動時間、捕獲重複防止・試験分離。
+標準JUnitのtestDebugUnitTestはNO-SOURCE表示ですが、依存タスクの上記試験は実行済み。
+
+■ Android 13 / API33 エミュレーター
+独立AVD MascotTestを作成し、既存AVDは変更していません。
+自動試験：初期設定画面、通信権限なし、プレイ画面、呼出し、手持ち、図鑑、
+1024×512画像を512×256へ縮小、元画像削除後の保持、画像込みZIP検証・復元、
+標準画像復帰。横画面への回転要求も実行。
+追加操作：最終Debug APKを再インストール、機内モードでコールド起動成功、
+キャラクターON・プレイへ遷移、横画面の描画をスクリーンショットで確認、
+消灯・復帰を1回実行。AndroidRuntimeのクラッシュ記録なし。
+これは全機種・全操作の保証ではありません。
+
+■ 未検証
+Android8～12、14以降の実行。実端末の権限取消・通知拒否・壁紙・ホームショートカット、
+ウィジェット配置、常駐制限、振動／実加速度／音量、長時間のCPU・電池・メモリ測定。
+1時間試験は仮想時間のロジック試験であり、実時間1時間稼働ではありません。
+
+■ 警告・制約
+Lint警告15件は残っています。詳細は配布evidence/lint-results-debug.html。
+非推奨Android APIを使う既存UIを維持。Lintエラーの無効化やbaseline追加はしていません。
+SDK依存・実行試験依存は初回取得済み。通常のアプリ実行にネットワークは不要です。
+Gradle配布ZIPのSHA-256は公式配布値と照合しWrapperへ設定しました。
+f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6
+
+完全な要求対応状況はREPORT.txt／REMAINING.txtを参照してください。

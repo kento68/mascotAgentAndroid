@@ -1,0 +1,21 @@
+ハネッコ画像の出典（2026-12-05取得）
+
+通常色：ポケモンずかん・ハネッコ（No.0187）
+https://zukan.pokemon.co.jp/detail/0187
+https://zukan.pokemon.co.jp/zukan-api/up/images/index/e0a037ae987b7b4e79a674d5906e9459.png
+
+色違い：PokeAPI sprites リポジトリ（official-artwork/shiny）
+https://github.com/PokeAPI/sprites
+https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/187.png
+
+画像の権利表記：©Pokémon/Nintendo/Creatures/GAME FREAK
+本アプリは公式アプリではありません。画像の権利は各権利者に帰属します。
+取得元の公開は、再配布許諾を意味しません。
+
+変更範囲：通常色・色違いのハネッコの標準表示。
+画像はAPKに同梱し、実行時の通信は行いません。
+移動・浮遊・地中移動・捕獲演出は既存処理を使用します。
+画像自体は静止画です。ポポッコ・ワタッコは既存の代替描画を維持しています。
+
+仕草追加：呼吸、歩行時の揺れ、浮遊時の傾き、なでた時の跳躍とハート、保持中の揺れ、睡眠の呼吸とz表示。元画像は変更しません。
+表情差分の画像生成はサービス側の安全判定で拒否され、目や口の差分は未実装です。

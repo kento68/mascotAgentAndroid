@@ -1,0 +1,20 @@
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\androidTest\java\mascotagent\SmokeInstrumentation.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\Art.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\BackupArchive.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\DebugActivity.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\DeviceEffects.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\EnvironmentArt.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\IconStore.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\InputRules.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\MainActivity.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\MascotWallpaper.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\MascotWidget.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\Model.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\OverlayService.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\PlayView.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\Session.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: src\main\java\mascotagent\World.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: tests\ModelTest.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: tests\RegressionTest.java
+UNCHANGED LOGIC / COMMENTS PRESERVED: tests\WorldTest.java
+VERIFIED FILES: 19

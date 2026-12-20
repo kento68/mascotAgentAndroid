@@ -1,0 +1,24 @@
+確認日：2026-12-04
+
+■ ビルド・OS仕様（公式）
+Android Gradle Plugin 8.9：Gradle 8.11.1 / Build Tools 35.0.0 / JDK 17
+https://developer.android.com/build/releases/agp-8-9-0-release-notes
+Android 15のforeground service制限
+https://developer.android.com/about/versions/15/behavior-changes-15
+specialUseの宣言
+https://developer.android.com/develop/background-work/services/fgs/service-types
+
+■ 習得技照合（二次資料。公式ゲームの実機データ抽出ではない）
+ハネッコ・ポポッコ・ワタッコの第9世代習得表
+https://pokemondb.net/pokedex/hoppip/moves/9
+https://pokemondb.net/pokedex/skiploom/moves/9
+https://pokemondb.net/pokedex/jumpluff/moves/9
+旧世代技：おんがえし＝第7世代TM27、あまいかおり＝第2世代TM12
+https://pokemondb.net/pokedex/hoppip/moves/7
+旧世代技を維持して進化する構成とし、すべてをSVの技とは表示しない。
+なつき度条件、捕獲確率、遊びとしての演出は本アプリ独自。
+
+■ 素材
+添付Android版の代替描画を継続使用。ゲームの画像・音声を追加取得していない。
+電子音はAndroid ToneGeneratorによる合成音。原作の鳴き声ではない。
+ユーザー指定画像の配布可否は、その画像の権利・利用条件による。

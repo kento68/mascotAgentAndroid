@@ -1,0 +1,63 @@
+Eclipseからの実行方法
+====================
+
+1. プロジェクトを右クリックして「リフレッシュ」（F5）。
+   既に一般プロジェクトとして開いている場合は一度閉じて開き直す。
+2. 「Mascot Agent Android.launch」を右クリック。
+3. 「実行 > Mascot Agent Android」を選択する。
+   次回からは上部の緑の実行ボタンで同じ起動設定を再実行できる。
+
+Javaクラスから実行する場合：
+eclipse-launcher > mascotlauncher > EclipseLauncher.java を右クリックし、
+「実行 > Javaアプリケーション」を選ぶ。
+端末未接続時はPixel_6_API_33を使用する。別の仮想端末にする場合は実行構成の「環境」でMASCOT_AVD_NAMEを設定する。
+同梱launchファイルには、このPCに存在するPixel_6_API_33を初期設定している。
+
+■ 実行時の流れ
+EclipseでJavaの起動クラスを実行
+→ Gradle WrapperでDebug APKをビルド
+→ USBデバッグ許可済みの接続端末1台を優先
+→ 未接続なら指定したAndroidエミュレーターを起動
+→ APKをデータ保持で更新し、設定画面を開く
+
+進行状況・エラーはEclipseのコンソールへ表示する。
+Androidアプリ本体は端末／エミュレーター内で動作する。
+Tomcatの「サーバーで実行」やWindowsのSwing画面としては動作しない。
+Android Studioを開かずにEclipseから操作できるが、Android SDKは必要。
+
+■ 初回環境
+JavaSE-17をEclipseに登録する。
+Android SDK Platform35、Build Tools35.0.0、Platform Toolsが必要。
+SDKはlocal.propertiesのsdk.dir、ANDROID_SDK_ROOT、ANDROID_HOME、LOCALAPPDATA\Android\Sdkの順で探索。
+エミュレーターを使う場合はAndroid Emulatorと作成済みAVDも必要。
+最初のGradleビルドではインターネットから開発用依存を取得する。
+
+■ 起動先の変更
+「実行の構成 > Javaアプリケーション > Mascot Agent Android > 環境」で指定。
+MASCOT_AVD_NAME：起動する仮想端末名
+MASCOT_DEVICE_SERIAL：複数端末がある場合の対象端末番号（adb devicesで確認）
+端末が複数ある場合は誤った端末に導入しないよう、自動選択せず停止する。
+異なる署名のAPKが入っている場合も、自動アンインストールは行わない。
+
+■ 起動クラスの引数
+空欄：ビルドして端末で起動
+--check：JDK・SDKの確認のみ（端末の起動やインストールを行わない）
+--build：Debug APK生成のみ
+
+■ Eclipse構成
+.classpathはeclipse-launcherだけをJavaソースに指定する。
+app/src/main/javaはAndroid用のため、Eclipseの通常Javaビルダーには含めない。
+アプリ本体のビルドエラーはGradle実行時にコンソールへ出力される。
+
+■ このPCでの検証（2026-12-05）
+Eclipseと同じJDK17の起動クラスから--check、--buildを実行し、環境確認とassembleDebugが成功。
+配置先のapp/build/outputs/apk/debug/app-debug.apkを生成済み。
+今回、Eclipse画面のボタン操作と端末へのインストールは実施していない。
+
+■ 別アプリが表示された問題の修正
+既存AVDの復元後にADBがofflineになり、以前の画面が残っていた状態を確認。
+仮想端末の起動を-no-snapshot-load（データを保持したコールドブート）へ変更。
+APKの導入だけでなくam startの成功とマスコット画面が前面に出たことを確認する。
+起動済み端末がofflineの場合は重複起動せず、閉じて再実行する案内を表示する。
+実際のPixel_6_API_33で接続回復・インストール・マスコットの前面起動を確認済み。
+
